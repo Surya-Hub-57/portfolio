@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surya Sekar | Premium Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        light: '#f8f8f8',
+                        gray: '#888888',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP & Lenis for Smooth Scrolling & Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-dark text-light font-sans overflow-x-hidden selection:bg-white selection:text-black">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-6 flex justify-between items-center mix-blend-difference">
+        <a href="#home" class="text-2xl font-display font-bold tracking-widest text-white magnetic">SS.</a>
+        <div class="hidden md:flex gap-10 text-sm font-medium tracking-widest uppercase text-white">
+            <a href="#about" class="nav-link magnetic">About</a>
+            <a href="#skills" class="nav-link magnetic">Skills</a>
+            <a href="#projects" class="nav-link magnetic">Projects</a>
+            <a href="#experience" class="nav-link magnetic">Experience</a>
+            <a href="#contact" class="nav-link magnetic">Contact</a>
+        </div>
+        <button class="md:hidden text-white">
+            <i data-lucide="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Loader -->
+    <div class="loader fixed inset-0 z-[100] bg-dark flex flex-col items-center justify-center">
+        <h1 class="loader-text font-display text-4xl md:text-6xl font-bold uppercase tracking-widest overflow-hidden">
+            <span>S</span><span>U</span><span>R</span><span>Y</span><span>A</span>
+        </h1>
+        <div class="w-48 h-[1px] bg-white/20 mt-8 overflow-hidden relative">
+            <div class="loader-bar absolute top-0 left-0 h-full bg-white w-0"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen w-full flex items-center justify-center pt-20">
+        <!-- Background elements -->
+        <div class="absolute inset-0 bg-grid opacity-10"></div>
+
+        <div class="z-10 text-center flex flex-col items-center justify-center w-full px-4 relative">
+
+            <div class="hero-intro overflow-hidden mb-6">
+                <p class="text-lg md:text-xl font-light tracking-widest text-gray">👋 Hey, I’m Surya</p>
+            </div>
+
+            <div class="relative w-full max-w-7xl mx-auto flex flex-col items-center justify-center py-10">
+                <!-- Huge Text Background -->
+                <div class="hero-title-container relative z-0">
+                    <h1
+                        class="hero-title font-display text-[12vw] leading-[0.8] font-bold uppercase text-transparent stroke-text whitespace-nowrap">
+                        GRAPHIC DESIGNER
+                    </h1>
+                </div>
+                <div class="hero-title-container relative z-20 mt-[-2vw]">
+                    <h1
+                        class="hero-title font-display text-[10vw] leading-[0.8] font-bold uppercase text-white whitespace-nowrap">
+                        & MOTION CREATOR
+                    </h1>
+                </div>
+
+                <!-- Center Image: User needs to replace this with their image -->
+                <div
+                    class="hero-image-wrapper absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] md:w-[400px] lg:w-[500px] z-10 pointer-events-none">
+                    <img src="surya1.png" alt="Surya Sekar" id="hero-img"
+                        class="w-full h-auto object-contain hero-image mix-blend-screen grayscale"
+                        onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop'; this.classList.remove('mix-blend-screen', 'grayscale'); this.classList.add('rounded-full', 'grayscale', 'opacity-50');">
+                </div>
+            </div>
+
+            <div class="hero-desc-container overflow-hidden mt-12 max-w-2xl">
+                <p class="hero-desc text-sm md:text-base font-light text-gray leading-relaxed">
+                    I create cinematic visuals, motion graphics, branding experiences, and modern digital interfaces
+                    with creativity and innovation.
+                </p>
+            </div>
+
+            <div class="hero-buttons mt-10 flex gap-6">
+                <a href="#projects"
+                    class="magnetic px-8 py-3 rounded-full border border-white/20 hover:bg-white hover:text-black transition-all duration-500 uppercase text-xs tracking-widest">View
+                    Projects</a>
+                <a href="#contact"
+                    class="magnetic px-8 py-3 rounded-full bg-white text-black hover:bg-gray-200 transition-all duration-500 uppercase text-xs tracking-widest flex items-center gap-2">Let's
+                    Talk <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+            <span class="text-[10px] uppercase tracking-widest font-light text-gray">Scroll</span>
+            <div class="w-[1px] h-12 bg-white/20 overflow-hidden relative">
+                <div class="scroll-line absolute top-0 left-0 w-full h-full bg-white"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 md:px-12 lg:px-24 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="about-text-left">
+                <h2 class="font-display text-5xl md:text-7xl font-bold uppercase mb-6 reveal-text">
+                    Merging <br><span class="text-transparent stroke-text">Creativity</span> <br>& Tech
+                </h2>
+            </div>
+            <div class="about-text-right space-y-8">
+                <p class="text-gray md:text-lg font-light leading-relaxed reveal-fade">
+                    I am Surya Sekar, an Electronics and Communication Engineering graduate passionate about graphic
+                    design, branding, motion graphics, UI experiences, and embedded systems innovation.
+                </p>
+                <p class="text-gray md:text-lg font-light leading-relaxed reveal-fade">
+                    I combine creativity and technology to build visually stunning and meaningful digital experiences.
+                </p>
+                <div class="grid grid-cols-2 gap-8 pt-8 border-t border-white/10 reveal-fade">
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-bold text-white mb-2 counter"
+                            data-target="50">0</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray">Creative Designs</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-bold text-white mb-2 counter"
+                            data-target="20">0</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray">Motion Projects</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-bold text-white mb-2 counter"
+                            data-target="15">0</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray">IoT Systems</p>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl font-bold text-white mb-2 counter" data-target="4">
+                            0</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 md:px-12 lg:px-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-4xl md:text-6xl font-bold uppercase mb-16 text-center reveal-text">Technical
+                <span class="text-transparent stroke-text">Arsenal</span></h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Card -->
+                <div
+                    class="skill-card p-8 rounded-2xl bg-dark border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="pen-tool"
+                        class="w-8 h-8 text-white mb-6 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl font-display uppercase tracking-wider mb-4">Design</h3>
+                    <ul class="space-y-2 text-sm text-gray font-light">
+                        <li>Graphic Design</li>
+                        <li>Branding</li>
+                        <li>UI/UX Design</li>
+                        <li>Photoshop</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="skill-card p-8 rounded-2xl bg-dark border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="video"
+                        class="w-8 h-8 text-white mb-6 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl font-display uppercase tracking-wider mb-4">Motion</h3>
+                    <ul class="space-y-2 text-sm text-gray font-light">
+                        <li>Motion Graphics</li>
+                        <li>Video Editing</li>
+                        <li>After Effects</li>
+                        <li>Premiere Pro</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="skill-card p-8 rounded-2xl bg-dark border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="code"
+                        class="w-8 h-8 text-white mb-6 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl font-display uppercase tracking-wider mb-4">Development</h3>
+                    <ul class="space-y-2 text-sm text-gray font-light">
+                        <li>HTML/CSS/JS</li>
+                        <li>Frontend Creative</li>
+                        <li>Python</li>
+                        <li>C Programming</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="skill-card p-8 rounded-2xl bg-dark border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="cpu"
+                        class="w-8 h-8 text-white mb-6 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-xl font-display uppercase tracking-wider mb-4">Engineering</h3>
+                    <ul class="space-y-2 text-sm text-gray font-light">
+                        <li>Embedded Systems</li>
+                        <li>IoT Solutions</li>
+                        <li>PCB Design</li>
+                        <li>Hardware Prototyping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 overflow-hidden border-t border-white/10">
+        <div class="px-6 md:px-12 lg:px-24 mb-16">
+            <h2 class="font-display text-4xl md:text-6xl font-bold uppercase reveal-text">Selected <span
+                    class="text-transparent stroke-text">Works</span></h2>
+        </div>
+
+        <div class="projects-container flex gap-8 px-6 md:px-12 lg:px-24 w-[300vw] lg:w-[200vw]">
+            <!-- Project 1 -->
+            <div class="project-card w-[80vw] lg:w-[45vw] flex-shrink-0 group cursor-pointer">
+                <div class="relative h-[50vh] lg:h-[70vh] w-full overflow-hidden rounded-xl mb-6">
+                    <div class="absolute inset-0 bg-white/5 group-hover:bg-transparent transition-all z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop"
+                        alt="Smart Air Quality"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-display text-2xl md:text-3xl font-bold uppercase mb-2">Smart Air Quality</h3>
+                        <p class="text-sm text-gray max-w-md">IoT system to monitor air quality, temperature, and
+                            humidity with real-time monitoring and alert notifications.</p>
+                    </div>
+                    <div class="text-xs font-mono uppercase tracking-widest text-white/50 text-right">
+                        ESP32 / MQ-4 / DHT11
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card w-[80vw] lg:w-[45vw] flex-shrink-0 group cursor-pointer">
+                <div class="relative h-[50vh] lg:h-[70vh] w-full overflow-hidden rounded-xl mb-6">
+                    <div class="absolute inset-0 bg-white/5 group-hover:bg-transparent transition-all z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?q=80&w=2000&auto=format&fit=crop"
+                        alt="WatchOver"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-display text-2xl md:text-3xl font-bold uppercase mb-2">WatchOver</h3>
+                        <p class="text-sm text-gray max-w-md">Wearable security device for worker safety with intruder
+                            detection, GPS tracking, and emergency alerts.</p>
+                    </div>
+                    <div class="text-xs font-mono uppercase tracking-widest text-white/50 text-right">
+                        YOLOv8 / ESP32-CAM
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card w-[80vw] lg:w-[45vw] flex-shrink-0 group cursor-pointer">
+                <div
+                    class="relative h-[50vh] lg:h-[70vh] w-full overflow-hidden rounded-xl mb-6 flex items-center justify-center bg-zinc-900">
+                    <div class="text-center">
+                        <i data-lucide="play-circle"
+                            class="w-16 h-16 mx-auto mb-4 text-white/50 group-hover:text-white transition-colors duration-500"></i>
+                        <span
+                            class="font-display uppercase tracking-widest text-sm text-white/50 group-hover:text-white">Play
+                            Reel</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-display text-2xl md:text-3xl font-bold uppercase mb-2">Motion Graphics Showreel
+                        </h3>
+                        <p class="text-sm text-gray max-w-md">A compilation of high-end motion design, brand animations,
+                            and kinetic typography.</p>
+                    </div>
+                    <div class="text-xs font-mono uppercase tracking-widest text-white/50 text-right">
+                        After Effects / Premiere
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="py-32 px-6 md:px-12 lg:px-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24">
+
+            <!-- Experience -->
+            <div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold uppercase mb-12 reveal-text">Experience</h2>
+                <div class="space-y-12 border-l border-white/20 pl-8 relative">
+                    <div class="timeline-item reveal-fade relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-dark border-2 border-white">
+                        </div>
+                        <span class="text-xs text-gray font-mono tracking-widest">Present</span>
+                        <h3 class="font-display text-xl font-bold uppercase mt-2">Freelance Graphic Designer</h3>
+                        <p class="text-sm text-gray mt-2">Creating branding experiences, social media posters, and
+                            creative advertisements.</p>
+                    </div>
+                    <div class="timeline-item reveal-fade relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-dark border-2 border-white/50">
+                        </div>
+                        <span class="text-xs text-gray font-mono tracking-widest">Ongoing</span>
+                        <h3 class="font-display text-xl font-bold uppercase mt-2">Motion Graphics & Video Editor</h3>
+                        <p class="text-sm text-gray mt-2">Producing cinematic motion visuals and dynamic video content.
+                        </p>
+                    </div>
+                    <div class="timeline-item reveal-fade relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-dark border-2 border-white/50">
+                        </div>
+                        <span class="text-xs text-gray font-mono tracking-widest">2023 - 2024</span>
+                        <h3 class="font-display text-xl font-bold uppercase mt-2">Embedded & IoT Developer</h3>
+                        <p class="text-sm text-gray mt-2">Developed multiple hardware prototypes including Smart Air
+                            Quality and WatchOver systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold uppercase mb-12 reveal-text">Education</h2>
+                <div class="space-y-12 border-l border-white/20 pl-8 relative">
+                    <div class="timeline-item reveal-fade relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-dark border-2 border-white">
+                        </div>
+                        <span class="text-xs text-gray font-mono tracking-widest">2021 - 2025</span>
+                        <h3 class="font-display text-xl font-bold uppercase mt-2">B.E. Electronics & Communication</h3>
+                        <p class="text-white mt-1">Adhiyamaan College of Engineering, Hosur</p>
+                        <p class="text-sm text-gray mt-2">CGPA: 8.1 | Specialized in Embedded Systems & PCB Design</p>
+                    </div>
+                    <div class="timeline-item reveal-fade relative">
+                        <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-dark border-2 border-white/50">
+                        </div>
+                        <span class="text-xs text-gray font-mono tracking-widest">2020 - 2021</span>
+                        <h3 class="font-display text-xl font-bold uppercase mt-2">Higher Secondary (HSC)</h3>
+                        <p class="text-white mt-1">St. Andrew’s Matriculation Hr. Sec. School</p>
+                        <p class="text-sm text-gray mt-2">Percentage: 72.5%</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 md:px-12 lg:px-24 border-t border-white/10 relative overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] pointer-events-none">
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="font-display text-5xl md:text-8xl font-bold uppercase mb-8 leading-[0.9] reveal-text">
+                Let's create <br>
+                <span class="text-transparent stroke-text">Something</span> <br>
+                Unforgettable.
+            </h2>
+
+            <p class="text-gray md:text-lg font-light mb-12 max-w-xl mx-auto reveal-fade">
+                Always open to discuss new projects, creative ideas or opportunities to be part of your visions.
+            </p>
+
+            <a href="mailto:suryasekar7810@gmail.com"
+                class="magnetic inline-block px-12 py-5 rounded-full bg-white text-black hover:bg-gray-200 transition-all duration-500 uppercase text-sm tracking-widest font-bold reveal-fade">
+                suryasekar7810@gmail.com
+            </a>
+
+            <div class="flex justify-center gap-8 mt-16 reveal-fade">
+                <a href="#" class="text-white/50 hover:text-white transition-colors magnetic"><i data-lucide="linkedin"
+                        class="w-6 h-6"></i></a>
+                <a href="#" class="text-white/50 hover:text-white transition-colors magnetic"><i data-lucide="instagram"
+                        class="w-6 h-6"></i></a>
+                <a href="#" class="text-white/50 hover:text-white transition-colors magnetic"><i data-lucide="phone"
+                        class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 md:px-12 lg:px-24 border-t border-white/10 text-center flex flex-col items-center">
+        <h1 class="font-display text-[15vw] leading-[0.8] font-bold uppercase text-transparent stroke-text opacity-20">
+            SURYA</h1>
+        <div
+            class="w-full max-w-7xl flex flex-col md:flex-row justify-between items-center mt-8 text-xs text-gray uppercase tracking-widest">
+            <p>&copy; 2026 Surya Sekar. All Rights Reserved.</p>
+            <p class="mt-4 md:mt-0">Creative Developer & Designer</p>
+        </div>
+    </footer>
+
+    <!-- Init Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
